@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 185" width="1200" height="185" role="img" aria-label="Headline Project KPIs">
+  <defs>
+    <linearGradient id="cBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071526"/>
+      <stop offset="100%" stop-color="#0B223B"/>
+    </linearGradient>
+    <linearGradient id="barCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="barMint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="barAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="barRose" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Card 1 -->
+  <g transform="translate(0, 8)">
+    <rect width="282" height="168" rx="16" fill="url(#cBg)" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2"/>
+    <text x="22" y="34" fill="#7DD3FC" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace" letter-spacing="1">HONEST TEST CEILING</text>
+    <text x="22" y="84" fill="#F8FAFC" font-size="42" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">64.5%</text>
+    <text x="22" y="112" fill="#94A3B8" font-size="13" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">SVM &amp; GBDT · Max ROC-AUC 0.662</text>
+    <rect x="22" y="134" width="238" height="8" rx="4" fill="#1E293B"/>
+    <rect x="22" y="134" width="153" height="8" rx="4" fill="url(#barCyan)">
+      <animate attributeName="width" from="0" to="153" dur="1.4s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- Card 2 -->
+  <g transform="translate(306, 8)">
+    <rect width="282" height="168" rx="16" fill="url(#cBg)" stroke="#34D399" stroke-opacity="0.35" stroke-width="1.2"/>
+    <text x="22" y="34" fill="#6EE7B7" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace" letter-spacing="1">BEST 5-FOLD CV F1</text>
+    <text x="22" y="84" fill="#F8FAFC" font-size="42" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">0.574</text>
+    <text x="22" y="112" fill="#94A3B8" font-size="13" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">SVM (RBF) · Zero Test Leakage</text>
+    <rect x="22" y="134" width="238" height="8" rx="4" fill="#1E293B"/>
+    <rect x="22" y="134" width="137" height="8" rx="4" fill="url(#barMint)">
+      <animate attributeName="width" from="0" to="137" dur="1.6s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- Card 3 -->
+  <g transform="translate(612, 8)">
+    <rect width="282" height="168" rx="16" fill="url(#cBg)" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="1.2"/>
+    <text x="22" y="34" fill="#FDE68A" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace" letter-spacing="1">SAFETY-FIRST THRESHOLD</text>
+    <text x="22" y="84" fill="#F8FAFC" font-size="42" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">0.60</text>
+    <text x="22" y="112" fill="#94A3B8" font-size="13" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">65.9% Test Precision · Only 28 FP</text>
+    <rect x="22" y="134" width="238" height="8" rx="4" fill="#1E293B"/>
+    <rect x="22" y="134" width="143" height="8" rx="4" fill="url(#barAmber)">
+      <animate attributeName="width" from="0" to="143" dur="1.8s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- Card 4 -->
+  <g transform="translate(918, 8)">
+    <rect width="282" height="168" rx="16" fill="url(#cBg)" stroke="#FB7185" stroke-opacity="0.38" stroke-width="1.2"/>
+    <text x="22" y="34" fill="#FDA4AF" font-size="11.5" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace" letter-spacing="1">LABEL VS IS 10500 AUDIT</text>
+    <text x="22" y="84" fill="#F8FAFC" font-size="42" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">99.7%</text>
+    <text x="22" y="112" fill="#94A3B8" font-size="13" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">"Potable" Rows Exceed TDS Limit</text>
+    <rect x="22" y="134" width="238" height="8" rx="4" fill="#1E293B"/>
+    <rect x="22" y="134" width="236" height="8" rx="4" fill="url(#barRose)">
+      <animate attributeName="width" from="0" to="236" dur="2s" fill="freeze"/>
+    </rect>
+  </g>
+</svg>

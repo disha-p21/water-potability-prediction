@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 290" width="1200" height="290" role="img" aria-label="Leak-Free ML and Standards Architecture Flow">
+  <defs>
+    <linearGradient id="flowBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050F1E"/>
+      <stop offset="100%" stop-color="#081D36"/>
+    </linearGradient>
+    <linearGradient id="pipeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="290" rx="18" fill="url(#flowBg)" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.2"/>
+  <text x="28" y="34" fill="#38BDF8" font-size="12" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace" letter-spacing="1.6">
+    LEAK-FREE TRAINING &amp; HYBRID SCREENING PIPELINE
+  </text>
+
+  <!-- Animated flow tracks -->
+  <line x1="175" y1="115" x2="1010" y2="115" stroke="#1E3A5F" stroke-width="4" stroke-linecap="round"/>
+  <line x1="175" y1="115" x2="1010" y2="115" stroke="url(#pipeGrad)" stroke-width="3" stroke-dasharray="10 14" stroke-linecap="round">
+    <animate attributeName="stroke-dashoffset" from="48" to="0" dur="1.8s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Branch lines to 3 verdict badges -->
+  <path d="M980,152 L980,192 L780,192 L780,214" fill="none" stroke="#FB7185" stroke-width="2" stroke-dasharray="5 5">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/>
+  </path>
+  <path d="M980,152 L980,214" fill="none" stroke="#34D399" stroke-width="2" stroke-dasharray="5 5">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/>
+  </path>
+  <path d="M980,152 L980,192 L1110,192 L1110,214" fill="none" stroke="#FBBF24" stroke-width="2" stroke-dasharray="5 5">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Stage 1 -->
+  <g transform="translate(24, 62)">
+    <rect width="168" height="106" rx="12" fill="#0B223B" stroke="#38BDF8" stroke-opacity="0.55"/>
+    <text x="14" y="26" fill="#7DD3FC" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">01 · INGEST</text>
+    <text x="14" y="52" fill="#F8FAFC" font-size="15" font-weight="700" font-family="-apple-system, sans-serif">Raw CSV</text>
+    <text x="14" y="72" fill="#94A3B8" font-size="12" font-family="-apple-system, sans-serif">3,276 samples</text>
+    <text x="14" y="90" fill="#94A3B8" font-size="12" font-family="-apple-system, sans-serif">pH ∈ [0, 14] check</text>
+  </g>
+
+  <!-- Stage 2 -->
+  <g transform="translate(218, 62)">
+    <rect width="180" height="106" rx="12" fill="#0B223B" stroke="#22D3EE" stroke-opacity="0.55"/>
+    <text x="14" y="26" fill="#67E8F9" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">02 · SPLIT FIRST</text>
+    <text x="14" y="52" fill="#F8FAFC" font-size="15" font-weight="700" font-family="-apple-system, sans-serif">Stratified 80 / 20</text>
+    <text x="14" y="72" fill="#94A3B8" font-size="12" font-family="-apple-system, sans-serif">2,620 train / 656 test</text>
+    <text x="14" y="90" fill="#34D399" font-size="12" font-weight="600" font-family="-apple-system, sans-serif">Before any imputation</text>
+  </g>
+
+  <!-- Stage 3 -->
+  <g transform="translate(424, 62)">
+    <rect width="194" height="106" rx="12" fill="#0B223B" stroke="#34D399" stroke-opacity="0.55"/>
+    <text x="14" y="26" fill="#6EE7B7" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">03 · FOLD PIPELINE</text>
+    <text x="14" y="52" fill="#F8FAFC" font-size="15" font-weight="700" font-family="-apple-system, sans-serif">Impute → Scale</text>
+    <text x="14" y="72" fill="#94A3B8" font-size="12" font-family="-apple-system, sans-serif">Median inside fold</text>
+    <text x="14" y="90" fill="#94A3B8" font-size="12" font-family="-apple-system, sans-serif">Balanced weights (no SMOTE)</text>
+  </g>
+
+  <!-- Stage 4 -->
+  <g transform="translate(644, 62)">
+    <rect width="194" height="106" rx="12" fill="#0B223B" stroke="#A78BFA" stroke-opacity="0.55"/>
+    <text x="14" y="26" fill="#C4B5FD" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">04 · TUNE &amp; SELECT</text>
+    <text x="14" y="52" fill="#F8FAFC" font-size="15" font-weight="700" font-family="-apple-system, sans-serif">5-Fold GridSearch</text>
+    <text x="14" y="72" fill="#94A3B8" font-size="12" font-family="-apple-system, sans-serif">SVM (RBF) CV F1: 0.574</text>
+    <text x="14" y="90" fill="#94A3B8" font-size="12" font-family="-apple-system, sans-serif">OOF safe cutoff: 0.60</text>
+  </g>
+
+  <!-- Stage 5 -->
+  <g transform="translate(864, 62)">
+    <rect width="312" height="106" rx="12" fill="#0E2A47" stroke="#FBBF24" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text x="16" y="26" fill="#FDE68A" font-size="11" font-weight="700" font-family="'JetBrains Mono', Consolas, monospace">05 · HYBRID SCREENING GATE</text>
+    <text x="16" y="52" fill="#F8FAFC" font-size="15" font-weight="700" font-family="-apple-system, sans-serif">BIS IS 10500 / US EPA + ML</text>
+    <text x="16" y="72" fill="#CBD5E1" font-size="12" font-family="-apple-system, sans-serif">Hard regulatory limit check overrides ML</text>
+    <text x="16" y="90" fill="#CBD5E1" font-size="12" font-family="-apple-system, sans-serif">Outputs final safety verdict + percentile flags</text>
+  </g>
+
+  <!-- 3 Verdict Pills -->
+  <g transform="translate(690, 214)">
+    <rect width="175" height="52" rx="10" fill="#2A0F18" stroke="#FB7185" stroke-opacity="0.65"/>
+    <circle cx="20" cy="26" r="5" fill="#FB7185">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="34" y="23" fill="#FECDD3" font-size="12.5" font-weight="700" font-family="-apple-system, sans-serif">Not Potable</text>
+    <text x="34" y="40" fill="#FDA4AF" font-size="11" font-family="-apple-system, sans-serif">Any limit exceeded</text>
+  </g>
+
+  <g transform="translate(888, 214)">
+    <rect width="166" height="52" rx="10" fill="#0B2922" stroke="#34D399" stroke-opacity="0.65"/>
+    <circle cx="20" cy="26" r="5" fill="#34D399">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2s" begin="0.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="34" y="23" fill="#D1FAE5" font-size="12.5" font-weight="700" font-family="-apple-system, sans-serif">Likely Potable</text>
+    <text x="34" y="40" fill="#6EE7B7" font-size="11" font-family="-apple-system, sans-serif">Pass + p ≥ 0.60</text>
+  </g>
+
+  <g transform="translate(1072, 214)">
+    <rect width="108" height="52" rx="10" fill="#2B210B" stroke="#FBBF24" stroke-opacity="0.65"/>
+    <circle cx="16" cy="26" r="5" fill="#FBBF24">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2s" begin="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="28" y="23" fill="#FEF3C7" font-size="12" font-weight="700" font-family="-apple-system, sans-serif">Uncertain</text>
+    <text x="28" y="40" fill="#FDE68A" font-size="10.5" font-family="-apple-system, sans-serif">Lab required</text>
+  </g>
+</svg>

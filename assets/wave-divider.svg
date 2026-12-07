@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 32" width="1200" height="32" role="img" aria-label="Animated Water Wave Divider">
+  <defs>
+    <linearGradient id="divGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.1"/>
+      <stop offset="30%" stop-color="#22D3EE" stop-opacity="0.75"/>
+      <stop offset="70%" stop-color="#34D399" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.1"/>
+    </linearGradient>
+    <clipPath id="divClip">
+      <rect x="0" y="0" width="1200" height="32"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#divClip)">
+    <path d="M-200,16 Q-125,4 -50,16 T100,16 T250,16 T400,16 T550,16 T700,16 T850,16 T1000,16 T1150,16 T1300,16 T1450,16" fill="none" stroke="url(#divGrad)" stroke-width="2.5" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-300 0" dur="6s" repeatCount="indefinite"/>
+    </path>
+    <path d="M-200,18 Q-125,29 -50,18 T100,18 T250,18 T400,18 T550,18 T700,18 T850,18 T1000,18 T1150,18 T1300,18 T1450,18" fill="none" stroke="url(#divGrad)" stroke-width="1.5" stroke-opacity="0.5" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="translate" from="-300 0" to="0 0" dur="9s" repeatCount="indefinite"/>
+    </path>
+  </g>
+</svg>
