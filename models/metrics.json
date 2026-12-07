@@ -1,0 +1,224 @@
+{
+  "trained_at": "2026-12-07T16:57:46+00:00",
+  "n_rows": 3276,
+  "n_train": 2620,
+  "n_test": 656,
+  "class_balance": {
+    "0": 1998,
+    "1": 1278
+  },
+  "models": {
+    "Baseline (majority)": {
+      "cv_f1": 0.0,
+      "best_params": {},
+      "test": {
+        "accuracy": 0.6098,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5
+      },
+      "confusion_matrix": [
+        [
+          400,
+          0
+        ],
+        [
+          256,
+          0
+        ]
+      ]
+    },
+    "Logistic Regression": {
+      "cv_f1": 0.4179,
+      "best_params": {
+        "C": 0.01
+      },
+      "test": {
+        "accuracy": 0.5305,
+        "precision": 0.4217,
+        "recall": 0.5469,
+        "f1": 0.4762,
+        "roc_auc": 0.5488
+      },
+      "confusion_matrix": [
+        [
+          208,
+          192
+        ],
+        [
+          116,
+          140
+        ]
+      ]
+    },
+    "Decision Tree": {
+      "cv_f1": 0.5113,
+      "best_params": {
+        "max_depth": 12,
+        "min_samples_leaf": 5
+      },
+      "test": {
+        "accuracy": 0.5427,
+        "precision": 0.4333,
+        "recall": 0.5586,
+        "f1": 0.4881,
+        "roc_auc": 0.5985
+      },
+      "confusion_matrix": [
+        [
+          213,
+          187
+        ],
+        [
+          113,
+          143
+        ]
+      ]
+    },
+    "Random Forest": {
+      "cv_f1": 0.5586,
+      "best_params": {
+        "max_depth": null,
+        "min_samples_leaf": 8
+      },
+      "test": {
+        "accuracy": 0.6418,
+        "precision": 0.5455,
+        "recall": 0.4922,
+        "f1": 0.5175,
+        "roc_auc": 0.6597
+      },
+      "confusion_matrix": [
+        [
+          295,
+          105
+        ],
+        [
+          130,
+          126
+        ]
+      ]
+    },
+    "SVM (RBF)": {
+      "cv_f1": 0.5744,
+      "best_params": {
+        "C": 3.0,
+        "gamma": "scale"
+      },
+      "test": {
+        "accuracy": 0.6448,
+        "precision": 0.5723,
+        "recall": 0.3555,
+        "f1": 0.4386,
+        "roc_auc": 0.644
+      },
+      "confusion_matrix": [
+        [
+          332,
+          68
+        ],
+        [
+          165,
+          91
+        ]
+      ]
+    },
+    "Gradient Boosting": {
+      "cv_f1": 0.5248,
+      "best_params": {
+        "learning_rate": 0.03,
+        "max_depth": 6,
+        "max_iter": 200
+      },
+      "test": {
+        "accuracy": 0.6448,
+        "precision": 0.5507,
+        "recall": 0.4883,
+        "f1": 0.5176,
+        "roc_auc": 0.6618
+      },
+      "confusion_matrix": [
+        [
+          298,
+          102
+        ],
+        [
+          131,
+          125
+        ]
+      ]
+    }
+  },
+  "best_model": "SVM (RBF)",
+  "threshold": 0.323,
+  "best_model_test_at_threshold": {
+    "accuracy": 0.5427,
+    "precision": 0.4439,
+    "recall": 0.6797,
+    "f1": 0.537,
+    "roc_auc": 0.644
+  },
+  "safe_threshold": 0.5954,
+  "best_model_test_at_safe_threshold": {
+    "accuracy": 0.6494,
+    "precision": 0.6585,
+    "recall": 0.2109,
+    "f1": 0.3195,
+    "roc_auc": 0.644,
+    "confusion_matrix": [
+      [
+        372,
+        28
+      ],
+      [
+        202,
+        54
+      ]
+    ]
+  },
+  "permutation_importance_best": {
+    "Sulfate": 0.0694,
+    "ph": 0.0585,
+    "Solids": 0.0446,
+    "Chloramines": 0.0297,
+    "Hardness": 0.0231,
+    "Conductivity": 0.0086,
+    "Organic_carbon": -0.0006,
+    "Turbidity": -0.006,
+    "Trihalomethanes": -0.0128
+  },
+  "rf_impurity_importance": {
+    "ph": 0.1535,
+    "Sulfate": 0.1476,
+    "Hardness": 0.1276,
+    "Chloramines": 0.1174,
+    "Solids": 0.1139,
+    "Conductivity": 0.0917,
+    "Turbidity": 0.0849,
+    "Trihalomethanes": 0.082,
+    "Organic_carbon": 0.0813
+  },
+  "features": [
+    "ph",
+    "Hardness",
+    "Solids",
+    "Chloramines",
+    "Sulfate",
+    "Conductivity",
+    "Organic_carbon",
+    "Trihalomethanes",
+    "Turbidity"
+  ],
+  "train_medians": {
+    "ph": 7.035,
+    "Hardness": 196.9281,
+    "Solids": 20866.3358,
+    "Chloramines": 7.1182,
+    "Sulfate": 333.0735,
+    "Conductivity": 424.9413,
+    "Organic_carbon": 14.2148,
+    "Trihalomethanes": 66.5657,
+    "Turbidity": 3.9696
+  }
+}

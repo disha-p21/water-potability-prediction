@@ -1,0 +1,7 @@
+Model,CV F1,Accuracy,Precision,Recall,F1,ROC-AUC
+Baseline (majority),0.0,0.6098,0.0,0.0,0.0,0.5
+Logistic Regression,0.4179,0.5305,0.4217,0.5469,0.4762,0.5488
+Decision Tree,0.5113,0.5427,0.4333,0.5586,0.4881,0.5985
+Random Forest,0.5586,0.6418,0.5455,0.4922,0.5175,0.6597
+SVM (RBF),0.5744,0.6448,0.5723,0.3555,0.4386,0.644
+Gradient Boosting,0.5248,0.6448,0.5507,0.4883,0.5176,0.6618
