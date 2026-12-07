@@ -7,7 +7,9 @@ Sources:
 Conductivity and organic carbon have no limit in IS 10500 or EPA primary rules;
 they are reported as 'info' only.
 """
-from dataclasses import dataclass, asdict
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
 
 
 @dataclass(frozen=True)
@@ -31,7 +33,7 @@ LIMITS = [
     Limit("Conductivity", "µS/cm", None, None, None, "No limit in IS 10500 or EPA primary rules"),
     Limit("Organic_carbon", "mg/L", None, None, None, "No limit in IS 10500 or EPA primary rules"),
 ]
-LIMIT_BY_FEATURE = {l.feature: l for l in LIMITS}
+LIMIT_BY_FEATURE = {lim.feature: lim for lim in LIMITS}
 
 
 def check(sample: dict) -> list[dict]:
@@ -57,9 +59,26 @@ def check(sample: dict) -> list[dict]:
 
 
 def verdict(rows: list[dict]) -> str:
+    """Return overall guideline verdict: 'fail' | 'caution' | 'pass'."""
     st = {r["status"] for r in rows}
     if "fail" in st:
         return "fail"
     if "above acceptable" in st or "missing" in st:
         return "caution"
     return "pass"
+
+
+def compliance_summary(rows: list[dict]) -> dict:
+    """Summarize parameter compliance counts and flagged parameter names."""
+    failed = [r["feature"] for r in rows if r["status"] == "fail"]
+    caution = [r["feature"] for r in rows if r["status"] == "above acceptable"]
+    missing = [r["feature"] for r in rows if r["status"] == "missing"]
+    passed = [r["feature"] for r in rows if r["status"] == "ok"]
+    regulated_total = sum(1 for r in rows if r["acceptable"] is not None)
+    return {
+        "passed_count": len(passed),
+        "regulated_total": regulated_total,
+        "failed_features": failed,
+        "caution_features": caution,
+        "missing_features": missing,
+    }

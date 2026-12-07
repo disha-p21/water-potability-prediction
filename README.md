@@ -10,7 +10,7 @@
 <img src="https://img.shields.io/badge/Python-3.13-0EA5E9?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.13"/>
 <img src="https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn 1.9.1"/>
 <img src="https://img.shields.io/badge/Streamlit-1.68.0-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit 1.68.0"/>
-<img src="https://img.shields.io/badge/Pytest-6%20Passing-22C55E?style=for-the-badge&logo=pytest&logoColor=white" alt="6 Tests Passing"/>
+<img src="https://img.shields.io/badge/Pytest-10%20Passing-22C55E?style=for-the-badge&logo=pytest&logoColor=white" alt="10 Tests Passing"/>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6366F1?style=for-the-badge" alt="MIT License"/></a>
 
 <br/><br/>
@@ -229,7 +229,11 @@ streamlit run app.py
 
 ```bash
 cd src
+# Single JSON sample
 python -m wq.predict '{"ph":7.2,"Hardness":150,"Solids":400,"Chloramines":2,"Sulfate":150,"Conductivity":350,"Organic_carbon":2,"Trihalomethanes":40,"Turbidity":0.8}'
+
+# Or screen a JSON file / batch CSV
+python -m wq.predict --csv ../data/water_potability.csv --out ../screening_results.csv
 ```
 
 <img src="assets/wave-divider.svg" width="100%" alt="Wave divider" />
@@ -244,7 +248,7 @@ python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-python -m pytest -q tests            # Run all 6 integrity & pipeline tests
+python -m pytest -q tests            # Run all 10 integrity & pipeline tests
 streamlit run app.py                  # Launch interactive screening web app
 ```
 
@@ -261,24 +265,27 @@ cd src && python -m wq.train
 
 ```text
 water-potability-prediction/
+├── .streamlit/config.toml              # Dark-ocean Streamlit UI theme
 ├── assets/                             # Animated SVG banners, KPIs & architecture graphics
 ├── data/water_potability.csv           # Dataset (3,276 × 10)
 ├── notebooks/
 │   └── Water_Quality_Prediction.ipynb  # Documented, executed analysis notebook
 ├── src/wq/
+│   ├── __init__.py                     # Clean package API exports
 │   ├── config.py                       # Paths, feature list, input bounds
 │   ├── modeling.py                     # Leak-free pipelines & hyperparameter grids
 │   ├── train.py                        # CV tuning, selection, thresholds, importance
-│   ├── guidelines.py                   # BIS IS 10500 / US EPA limit checks
-│   └── predict.py                      # Validated CLI inference + hybrid verdict
-├── app.py                              # Streamlit app: single sample, batch CSV, model report
+│   ├── guidelines.py                   # BIS IS 10500 / US EPA limit checks & compliance summary
+│   └── predict.py                      # Single/batch validated inference & CLI
+├── app.py                              # Streamlit app: presets, limit chart, batch CSV, report
 ├── models/                             # 5 tuned pipelines, best_model.joblib, metrics.json
 ├── reports/
 │   ├── figures/                        # 10 analytical charts
 │   ├── screenshots/                    # Streamlit app UI screenshots
 │   └── model_comparison.csv
-├── tests/test_pipeline.py              # 6 tests: split, leakage, guidelines, validation, API, metrics
+├── tests/test_pipeline.py              # 10 tests: split, leakage, guidelines, batch, CLI, app
 ├── .github/workflows/tests.yml         # Automated CI test workflow on push & PR
+├── pyproject.toml                      # Package metadata, pytest config & wq-predict entrypoint
 ├── requirements.txt
 └── LICENSE
 ```

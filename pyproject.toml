@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "water-potability-screener"
+version = "1.0.0"
+description = "Leak-free ML water potability screening paired with BIS IS 10500:2012 & US EPA guidelines"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "Disha Pandey", email = "dishapandey696@gmail.com" }]
+dependencies = [
+    "numpy==2.5.3",
+    "pandas==3.0.5",
+    "scikit-learn==1.9.1",
+    "joblib==1.6.0",
+    "streamlit==1.68.0",
+]
+
+[project.scripts]
+wq-predict = "wq.predict:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"
