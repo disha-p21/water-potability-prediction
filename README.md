@@ -6,26 +6,28 @@
 <br/><br/>
 
 <!-- Tech Stack & Verification Badges -->
-<a href="https://github.com/disha-p21/water-potability-prediction/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/disha-p21/water-potability-prediction/tests.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI%20Tests&color=10B981" alt="CI Tests"/></a>
+<a href="https://github.com/disha-p21/water-potability-prediction/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/disha-p21/water-potability-prediction/tests.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI%20%2B%20Ruff&color=10B981" alt="CI Tests"/></a>
 <img src="https://img.shields.io/badge/Python-3.13-0EA5E9?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.13"/>
 <img src="https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn 1.9.1"/>
 <img src="https://img.shields.io/badge/Streamlit-1.68.0-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit 1.68.0"/>
-<img src="https://img.shields.io/badge/Pytest-10%20Passing-22C55E?style=for-the-badge&logo=pytest&logoColor=white" alt="10 Tests Passing"/>
+<img src="https://img.shields.io/badge/Plotly-7.2.0-3F4F75?style=for-the-badge&logo=plotly&logoColor=white" alt="Plotly 7.2.0"/>
+<img src="https://img.shields.io/badge/Pytest-47%20Passing-22C55E?style=for-the-badge&logo=pytest&logoColor=white" alt="47 Tests Passing"/>
+<img src="https://img.shields.io/badge/Docker-Spaces%20Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Ready"/>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6366F1?style=for-the-badge" alt="MIT License"/></a>
 
 <br/><br/>
 
 **Is this water safe to drink?**
-*A leak-free machine-learning screen that pairs 5-fold cross-validated models with hard **BIS IS 10500:2012** & **US EPA** drinking-water limits.*
+*An 8-page interactive Plotly + Streamlit screening platform pairing a leak-free ML pipeline with hard **BIS IS 10500:2012** & **US EPA** drinking-water limits.*
 
 <br/>
 
 [Overview](#-overview) •
 [Headline KPIs](#-headline-kpis) •
-[Model Benchmarks](#-model-benchmarks) •
+[Benchmarks](#-model-benchmarks) •
+[Live App](#-8-page-streamlit-app) •
 [Visual Gallery](#-visual-gallery) •
 [Architecture](#-architecture--methodology) •
-[Screening App](#-streamlit-screening-app) •
 [Quick Start](#-quick-start) •
 [Limitations](#-limitations--future-scope)
 
@@ -40,13 +42,13 @@
 
 ## 🌊 Overview
 
-Determining whether water is potable requires evaluating multiple chemical and physical parameters together without falling into common ML evaluation traps. This project delivers an **honest, reproducible, zero-leakage pipeline**:
+Determining whether water is potable requires evaluating multiple chemical and physical parameters together without falling into common ML evaluation traps. This project delivers an **honest, reproducible, end-to-end screening system**:
 
 - **Audits & Cleans** **3,276** water samples across **9** physicochemical measurements (handling missingness, invalid pH bounds, and `61% / 39%` class imbalance).
-- **Exposes Label Reality** by comparing dataset labels directly against **BIS IS 10500** and **US EPA** regulatory limits.
-- **Benchmarks 6 Models** (Majority Baseline, Logistic Regression, Decision Tree, Random Forest, SVM RBF, and Gradient Boosting) inside strict fold-isolated scikit-learn pipelines.
-- **Tunes Safety Thresholds** on out-of-fold predictions (`0.60` safety-first cutoff) so dangerous false positives are minimized.
-- **Ships an Interactive App** in Streamlit supporting single-sample screening, percentile out-of-range warnings, batch CSV uploads, and full model diagnostics.
+- **Exposes Label Reality** by comparing dataset labels directly against **BIS IS 10500:2012** and **US EPA** regulatory limits.
+- **Benchmarks 6 Models & 9 Variants** inside strict fold-isolated scikit-learn pipelines and a frozen **Benchmark Lab** (`5×3` repeated stratified CV + safety/latency constraints).
+- **Tunes Safety Thresholds** on out-of-fold predictions (`0.60` safety cutoff → **70.5% precision**, only **23** false "potable" calls on 656 test samples).
+- **Ships an 8-Page Multi-View Streamlit + Plotly App** supporting single-sample gauge & limit screening, up to **5,000-row** batch CSV screening, interactive EDA, threshold exploration, and Docker deployment.
 
 <img src="assets/wave-divider.svg" width="100%" alt="Wave divider" />
 
@@ -57,15 +59,15 @@ Determining whether water is potable requires evaluating multiple chemical and p
 </p>
 
 ### Key Scientific Takeaways
-- **~64% accuracy is the honest ceiling** on this dataset — every individual feature correlates with `Potability` at `|r| < 0.04`. Published `90%+` scores on this dataset typically leak test information via pre-split oversampling (SMOTE) or pre-split imputation.
+- **~65% accuracy is the honest ceiling** on this dataset — every individual feature correlates with `Potability` at `|r| < 0.04`. Published `90%+` scores on this dataset typically leak test information via pre-split oversampling (SMOTE) or pre-split imputation.
 - **Dataset labels contradict real safety standards:** **99.7%** of rows labelled potable exceed the IS 10500 permissible limit for dissolved solids (`2,000 mg/L`), and **97.2%** exceed the chloramine limit (`4 mg/L`).
-- **Sulfate and pH carry the strongest signal** under permutation importance, followed by `Solids`, `Chloramines`, and `Hardness`.
+- **Sulfate and pH carry the strongest signal** under permutation importance (`0.0716` and `0.0611` F1 drop), followed by `Solids`, `Chloramines`, and `Hardness`.
 
 <img src="assets/wave-divider.svg" width="100%" alt="Wave divider" />
 
 ## 🏆 Model Benchmarks
 
-Evaluated on the untouched **656-sample** stratified test set (`threshold = 0.50`). Model selection is driven exclusively by **5-fold cross-validated F1** on the `2,620`-sample training split.
+Evaluated once on the untouched **656-sample** stratified test set (`threshold = 0.50`). Model selection is driven exclusively by **5-fold cross-validated F1** on the `2,620`-sample training split.
 
 | Model | CV F1 | Accuracy | Precision | Recall | Test F1 | ROC-AUC |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -73,16 +75,113 @@ Evaluated on the untouched **656-sample** stratified test set (`threshold = 0.50
 | Logistic Regression | `0.418` | `0.530` | `0.422` | `0.547` | `0.476` | `0.549` |
 | Decision Tree | `0.511` | `0.543` | `0.433` | **0.559** | `0.488` | `0.599` |
 | Random Forest | `0.559` | `0.642` | `0.545` | `0.492` | `0.517` | `0.660` |
-| **SVM (RBF) — Selected** | **0.574** | **0.645** | **0.572** | `0.355` | `0.439` | `0.644` |
-| Gradient Boosting | `0.525` | **0.645** | `0.551` | `0.488` | **0.518** | **0.662** |
+| **SVM (RBF, V4) — Selected** | **0.570** | **0.657** | **0.603** | `0.355` | `0.447` | `0.645` |
+| Gradient Boosting | `0.525` | `0.645` | `0.551` | `0.488` | **0.518** | **0.662** |
 
 ### 🎯 SVM (RBF) Operating Thresholds (Out-of-Fold Tuned)
 
-| Operating Mode | Cut-off | Test Precision | Test Recall | False "Potable" Calls |
-| :--- | :---: | :---: | :---: | :---: |
-| Default Probability | `0.50` | `57.2%` | `35.5%` | `68` |
-| F1-Optimal (OOF) | `0.32` | `44.4%` | **68.0%** | `218` |
-| **🛡️ Safety-First (App Default)** | **0.60** | **65.9%** | `21.1%` | **28** |
+| Operating Mode | Cut-off | Test Accuracy | Test Precision | Test Recall | Test F1 | False "Potable" Calls |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Default Probability | `0.50` | `65.7%` | `60.3%` | `35.5%` | `0.447` | `60` |
+| F1-Optimal (OOF) | `0.34` | `56.1%` | `45.7%` | **66.0%** | **0.540** | — |
+| **🛡️ Safety-First (App Default)** | **0.60** | **65.9%** | **70.5%** | `21.5%` | `0.329` | **23** |
+
+<details>
+<summary><b>🔬 Benchmark Lab: 9-Variant Ablation Ledger (Training Split · 5×3 Repeated CV)</b></summary>
+<br/>
+
+Each variant in `wq.benchmark` tests one controlled hypothesis against `V0` (`SVM C=1, gamma=scale`) on `RepeatedStratifiedKFold(5×3)` using training data only, subject to `< 50 ms` latency and a strict potable-precision floor (`P@R20` within `0.02` of baseline):
+
+| Variant | Hypothesis Tested | CV ROC-AUC | Δ vs Base | Latency | Outcome |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| `V0` baseline SVM | Median impute, `C=1`, `gamma=scale` | `0.6998` | `0.0000` | `1.41 ms` | Baseline |
+| `V1` SVM + KNN impute | Neighbour-based imputation | `0.6986` | `-0.0012` | `1.28 ms` | Rejected (within noise) |
+| `V2` SVM + iterative impute | Model-based imputation | `0.7010` | `+0.0013` | `1.46 ms` | Rejected (within noise) |
+| `V3` SVM + missing flags | Missingness indicator features | `0.6838` | `-0.0159` | `1.53 ms` | Rejected (worse) |
+| **`V4` SVM tuned C/gamma** | **Finer kernel search (`C=3.21, γ=0.087`)** | **`0.7040`** | **`+0.0042`** | **`1.64 ms`** | **✅ Promoted (`> 2 SE`)** |
+| `V5` HistGB tuned | Regularised boosting | `0.6702` | `-0.0296` | `2.09 ms` | Rejected (worse) |
+| `V6` RF tuned | More decorrelated trees | `0.6928` | `-0.0069` | `114.04 ms` | Rejected (`> 50 ms` limit) |
+| `V7` soft vote SVM+RF+HGB | Diverse model ensemble | `0.6964` | `-0.0033` | `85.65 ms` | Rejected (`> 50 ms` limit) |
+| `V8` SVM isotonic-calibrated | Isotonic probability calibration | `0.6970` | `-0.0028` | `12.48 ms` | Rejected (worse) |
+
+</details>
+
+<img src="assets/wave-divider.svg" width="100%" alt="Wave divider" />
+
+## 🖥️ 8-Page Streamlit App
+
+Launch the multi-page interactive web application locally:
+
+```bash
+streamlit run app.py
+```
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="reports/screenshots/live_01_home.png" width="100%" alt="Home Overview Page"/>
+      <br/><sub><b>Home</b> — Executive KPIs, 5-step screening flow &amp; navigation</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="reports/screenshots/live_02_screen.png" width="100%" alt="Single Sample Screening Page"/>
+      <br/><sub><b>Screen a Sample</b> — Presets, probability gauge &amp; log-scale permissible-limit bars</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="reports/screenshots/live_03_batch.png" width="100%" alt="Batch CSV Screening Page"/>
+      <br/><sub><b>Batch Screening</b> — Up to 5,000 rows, verdict distribution, failure counts &amp; CSV export</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="reports/screenshots/live_05b_threshold_explorer.png" width="100%" alt="Interactive Threshold Explorer"/>
+      <br/><sub><b>Model Performance &amp; Threshold Explorer</b> — Live confusion matrix &amp; precision/recall trade-off</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><b>📸 View All Remaining Live App Pages (Data Explorer, Benchmark Lab, Standards &amp; About)</b></summary>
+<br/>
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="reports/screenshots/live_04_explorer.png" width="100%" alt="Data Explorer"/>
+      <br/><sub><b>Data Explorer</b> — Interactive feature histograms &amp; class spreads</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="reports/screenshots/live_04b_labels_vs_standards.png" width="100%" alt="Labels vs Standards Explorer"/>
+      <br/><sub><b>Labels vs Standards</b> — Dataset label audit against BIS IS 10500</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="reports/screenshots/live_05_performance.png" width="100%" alt="Model Performance Comparison"/>
+      <br/><sub><b>Model Comparison</b> — Interactive benchmark scores &amp; ROC curves</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="reports/screenshots/live_06_benchmark.png" width="100%" alt="Benchmark Lab"/>
+      <br/><sub><b>Benchmark Lab</b> — 9-variant hypothesis ledger &amp; promotion rules</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="reports/screenshots/live_07_standards.png" width="100%" alt="Water Standards Reference"/>
+      <br/><sub><b>Water Standards</b> — Parameter meanings, health impact &amp; legal limits</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="reports/screenshots/live_08_about.png" width="100%" alt="About and Method"/>
+      <br/><sub><b>About &amp; Method</b> — Pipeline design, guiding questions &amp; field roadmap</sub>
+    </td>
+  </tr>
+</table>
+</details>
+
+### ⚡ Command-Line Inference
+
+```bash
+cd src
+python -m wq.predict '{"ph":7.2,"Hardness":150,"Solids":400,"Chloramines":2,"Sulfate":150,"Conductivity":350,"Organic_carbon":2,"Trihalomethanes":40,"Turbidity":0.8}'
+```
 
 <img src="assets/wave-divider.svg" width="100%" alt="Wave divider" />
 
@@ -159,8 +258,9 @@ Evaluated on the untouched **656-sample** stratified test set (`threshold = 0.50
 </p>
 
 - **Zero Leakage Guarantee:** Splitting occurs *before* any preprocessing. `SimpleImputer(strategy="median")` and `StandardScaler` fit exclusively inside each training fold (`tests/test_pipeline.py` asserts this).
-- **Imbalance Without Synthetic Contamination:** Uses `class_weight="balanced"` instead of SMOTE so no synthetic interpolations bleed across validation folds.
-- **Safety-First Calibration:** Selects the lowest out-of-fold probability threshold achieving `≥ 70%` precision (`0.5954` → `0.60`).
+- **Single Source of Truth (`wq.verdict`):** Single-sample CLI, Streamlit single-sample view, and vectorised batch CSV screening all share `wq.verdict.decide()`.
+- **Safety-First Calibration:** Selects the lowest out-of-fold probability threshold achieving `≥ 70%` precision (`0.5989` → `0.60`), yielding **70.5% test precision** and only **23** false positives.
+- **Reproducible Builds:** `Dockerfile` fetches the SHA-256-pinned dataset, retrains from scratch, and enforces `scripts/verify_build.py` against `models/reference_metrics.json`.
 
 ### 🧭 Hybrid Screening Decision Logic
 
@@ -168,10 +268,11 @@ Evaluated on the untouched **656-sample** stratified test set (`threshold = 0.50
 flowchart LR
     A["Water Sample (9 Features)"] --> B{"Any BIS IS 10500 / US EPA<br/>Limit Exceeded?"}
     B -- Yes --> C["🔴 NOT POTABLE<br/>Hard regulatory override"]
-    B -- No --> D["SVM (RBF) Probability p"]
-    D --> E{"p ≥ 0.60<br/>Safety Threshold?"}
+    B -- No --> D{"Any Caution or<br/>Missing Reading?"}
+    D -- Yes --> G["🟡 UNCERTAIN<br/>Lab test required"]
+    D -- No --> E{"SVM (RBF) p ≥ 0.60<br/>Safety Threshold?"}
     E -- Yes --> F["🟢 LIKELY POTABLE<br/>All limits pass + high confidence"]
-    E -- No --> G["🟡 UNCERTAIN<br/>Lab test required"]
+    E -- No --> G
 
     style C fill:#3b0d16,stroke:#fb7185,color:#fecdd3
     style F fill:#072e24,stroke:#34d399,color:#d1fae5
@@ -198,46 +299,6 @@ Source: `data/water_potability.csv` (**3,276** rows × **9** features + `Potabil
 
 <img src="assets/wave-divider.svg" width="100%" alt="Wave divider" />
 
-## 🖥️ Streamlit Screening App
-
-Launch the interactive dashboard locally:
-
-```bash
-streamlit run app.py
-```
-
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="reports/screenshots/app_input_form.png" width="100%" alt="Streamlit Input Form"/>
-      <br/><sub><b>Single Sample Input</b> — Auto-fills blanks with training medians &amp; flags 1st–99th percentile outliers</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="reports/screenshots/app_model_report.png" width="100%" alt="Streamlit Model Report Tab"/>
-      <br/><sub><b>Model Report Tab</b> — Live comparison table, metrics &amp; diagnostics</sub>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <img src="reports/screenshots/app_result_not_potable.png" width="90%" alt="Screening Result Not Potable"/>
-      <br/><sub><b>Hybrid Screening Output</b> — Per-parameter IS 10500 / US EPA compliance table alongside ML verdict</sub>
-    </td>
-  </tr>
-</table>
-
-### ⚡ Command-Line Inference
-
-```bash
-cd src
-# Single JSON sample
-python -m wq.predict '{"ph":7.2,"Hardness":150,"Solids":400,"Chloramines":2,"Sulfate":150,"Conductivity":350,"Organic_carbon":2,"Trihalomethanes":40,"Turbidity":0.8}'
-
-# Or screen a JSON file / batch CSV
-python -m wq.predict --csv ../data/water_potability.csv --out ../screening_results.csv
-```
-
-<img src="assets/wave-divider.svg" width="100%" alt="Wave divider" />
-
 ## 🚀 Quick Start
 
 ```bash
@@ -246,62 +307,69 @@ cd water-potability-prediction
 
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 
-python -m pytest -q tests            # Run all 10 integrity & pipeline tests
-streamlit run app.py                  # Launch interactive screening web app
+ruff check .                        # Lint codebase
+python -m pytest -q tests           # Run all 47 tests (unit, batch, verdict, 8-page AppTest)
+streamlit run app.py                # Launch 8-page interactive screening app
 ```
 
 <details>
-<summary><b>📓 Notebook, Retraining &amp; Repository Layout</b></summary>
+<summary><b>🐳 Docker, Build Verification, Retraining &amp; Project Structure</b></summary>
 
 ```bash
-# Open the full documented analysis notebook
-jupyter notebook notebooks/Water_Quality_Prediction.ipynb
+# Docker build (fetches SHA-256 pinned data, retrains & verifies metrics)
+docker build -t water-potability-screener .
+docker run -p 7860:7860 water-potability-screener
 
-# Optional: retrain all models (~1–2 min) and regenerate models/ artefacts
+# Optional local retrain + verification + benchmark loop
 cd src && python -m wq.train
+cd .. && python scripts/verify_build.py
+cd src && python -m wq.benchmark
 ```
 
 ```text
 water-potability-prediction/
-├── .streamlit/config.toml              # Dark-ocean Streamlit UI theme
+├── .github/workflows/tests.yml         # CI: ruff check + pytest on push & PR
+├── .streamlit/config.toml              # Light ocean UI theme & server config
 ├── assets/                             # Animated SVG banners, KPIs & architecture graphics
 ├── data/water_potability.csv           # Dataset (3,276 × 10)
+├── models/                             # Tuned pipelines, best_model.joblib, curves.json, reference_metrics.json
 ├── notebooks/
 │   └── Water_Quality_Prediction.ipynb  # Documented, executed analysis notebook
-├── src/wq/
-│   ├── __init__.py                     # Clean package API exports
-│   ├── config.py                       # Paths, feature list, input bounds
-│   ├── modeling.py                     # Leak-free pipelines & hyperparameter grids
-│   ├── train.py                        # CV tuning, selection, thresholds, importance
-│   ├── guidelines.py                   # BIS IS 10500 / US EPA limit checks & compliance summary
-│   └── predict.py                      # Single/batch validated inference & CLI
-├── app.py                              # Streamlit app: presets, limit chart, batch CSV, report
-├── models/                             # 5 tuned pipelines, best_model.joblib, metrics.json
 ├── reports/
+│   ├── benchmarks/                     # 9-variant benchmark ledger (CSV + latest.json)
 │   ├── figures/                        # 10 analytical charts
-│   ├── screenshots/                    # Streamlit app UI screenshots
+│   ├── screenshots/                    # Live 8-page app & legacy screenshots
 │   └── model_comparison.csv
-├── tests/test_pipeline.py              # 10 tests: split, leakage, guidelines, batch, CLI, app
-├── .github/workflows/tests.yml         # Automated CI test workflow on push & PR
-├── pyproject.toml                      # Package metadata, pytest config & wq-predict entrypoint
-├── requirements.txt
+├── scripts/
+│   ├── fetch_data.py                   # SHA-256 verified dataset fetcher
+│   └── verify_build.py                 # Guards against metric drift on rebuilds
+├── src/wq/
+│   ├── artifacts.py                    # Cached model/metric/curve loaders (supports stlite/Pyodide)
+│   ├── batch.py                        # Vectorised CSV validation & batch screening
+│   ├── benchmark.py                    # Bounded 9-variant RSKF5×3 ablation runner
+│   ├── config.py                       # Paths, feature list, input bounds
+│   ├── guidelines.py                   # BIS IS 10500 / US EPA limit checks
+│   ├── modeling.py                     # Leak-free pipelines & promoted V4 SVM params
+│   ├── predict.py                      # Validated single-sample inference & CLI
+│   ├── train.py                        # CV tuning, selection, thresholds, importance, curves
+│   └── verdict.py                      # Single source of truth for final safety verdicts
+├── views/                              # 8 Streamlit pages + shared UI kit
+│   ├── home.py, screen.py, batch.py, explorer.py
+│   ├── performance.py, benchmark.py, standards.py, about.py, ui.py
+├── tests/
+│   ├── test_app.py                     # AppTest smoke & flow checks across all 8 pages
+│   ├── test_batch.py                   # Batch validation, BOM headers & parity checks
+│   ├── test_pipeline.py                # Split, leakage, guidelines, validation, metrics
+│   └── test_verdict.py                 # Decision precedence & limit boundary table tests
+├── app.py                              # Multi-page Streamlit navigation entrypoint
+├── Dockerfile                          # Hugging Face Spaces reproducible container build
+├── pyproject.toml                      # Package metadata & pytest config
+├── requirements.txt / requirements-dev.txt
+├── ruff.toml
 └── LICENSE
 ```
-
-</details>
-
-<details>
-<summary><b>💡 Answers to Guiding Project Questions</b></summary>
-<br/>
-
-| Question | Answer |
-| :--- | :--- |
-| **Which columns have missing values, and how are they handled without leakage?** | `Sulfate` (`23.8%`), `ph` (`15.0%`), and `Trihalomethanes` (`4.9%`). Imputed with `SimpleImputer(strategy="median")` inside each CV/training pipeline so test statistics never leak. |
-| **Are classes balanced, and how does that affect metrics?** | No (`61%` not potable / `39%` potable). A trivial majority classifier scores `61%` accuracy, so evaluation focuses on **F1, precision, recall, and ROC-AUC**. |
-| **Which model achieves the best F1 or precision/recall balance?** | On the test set at `0.50`, **Gradient Boosting** (`0.518`) and **Random Forest** (`0.517`) lead F1. By 5-fold CV F1, **SVM (RBF)** leads (`0.574`) and reaches `0.537` test F1 at its OOF-optimal threshold (`0.32`). |
-| **Which features matter most?** | **Sulfate** and **pH** carry the largest permutation importance, followed by **Solids**, **Chloramines**, and **Hardness**. Signal across all features is weak and non-linear. |
 
 </details>
 

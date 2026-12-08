@@ -1,12 +1,7 @@
-# Core (pinned: saved models in models/ were trained with these versions)
+# App runtime (Streamlit Community Cloud installs this file). Pinned: models/ were trained with these.
 numpy==2.5.3
 pandas==3.0.5
 scikit-learn==1.9.1
 joblib==1.6.0
-# Charts and notebook
-matplotlib==3.11.2
-seaborn==0.13.2
-jupyter
-# App and tests
 streamlit==1.68.0
-pytest==9.1.1
+plotly==7.2.0

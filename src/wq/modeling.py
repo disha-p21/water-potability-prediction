@@ -42,7 +42,10 @@ def model_grid():
         "SVM (RBF)": (
             _pipe(SVC(kernel="rbf", class_weight="balanced", probability=True,
                       random_state=rs), True),
-            {"model__C": [0.5, 1.0, 3.0], "model__gamma": ["scale", 0.05]},
+            # Promoted by the benchmark loop (reports/benchmarks/ledger.csv, variant V4):
+            # +0.0042 CV ROC-AUC (repeat: +0.0026, both > 2 SE). Pinned exactly;
+            # the previous grid was C in [0.5, 1, 3], gamma in [scale, 0.05].
+            {"model__C": [3.2129], "model__gamma": [0.08737]},
         ),
         "Gradient Boosting": (
             _pipe(HistGradientBoostingClassifier(class_weight="balanced",

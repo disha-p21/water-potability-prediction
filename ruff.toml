@@ -1,0 +1,11 @@
+extend-exclude = ["notebooks"]
+line-length = 130
+target-version = "py313"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E402"]  # sys.path setup must precede imports in app.py and tests
+
+[lint.per-file-ignores]
+"views/*.py" = ["B023"]
+"views/standards.py" = ["B023", "E501"]  # source URLs

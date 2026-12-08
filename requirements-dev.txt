@@ -1,0 +1,7 @@
+# Development: notebook, charts, tests, lint
+-r requirements.txt
+matplotlib==3.11.2
+seaborn==0.13.2
+jupyter
+pytest==9.1.1
+ruff==0.17.6

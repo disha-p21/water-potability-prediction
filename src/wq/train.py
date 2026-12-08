@@ -7,21 +7,25 @@ is touched once, for the final report.
 """
 import json
 import warnings
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import joblib
 import numpy as np
 import pandas as pd
 from sklearn.base import clone
 from sklearn.inspection import permutation_importance
-from sklearn.metrics import (accuracy_score, confusion_matrix, f1_score,
-                             precision_recall_curve, precision_score,
-                             recall_score, roc_auc_score)
-from sklearn.model_selection import (GridSearchCV, StratifiedKFold,
-                                     cross_val_predict, train_test_split)
+from sklearn.metrics import (
+    accuracy_score,
+    confusion_matrix,
+    f1_score,
+    precision_recall_curve,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+)
+from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_val_predict, train_test_split
 
-from .config import (DATA_PATH, FEATURES, MODEL_DIR, RANDOM_STATE, TARGET,
-                     TEST_SIZE)
+from .config import DATA_PATH, FEATURES, MODEL_DIR, RANDOM_STATE, TARGET, TEST_SIZE
 from .modeling import model_grid
 
 
@@ -70,6 +74,26 @@ def safe_threshold(y_true, y_prob, min_precision=0.70) -> float:
     return float(t[ok[0]]) if len(ok) else float(t[np.argmax(p[:-1])])
 
 
+def _curves(fitted: dict, X_te, y_te, best_name: str, max_points: int = 80) -> dict:
+    """Compact held-out data for the app's charts: ROC points per model (downsampled) and
+    probabilities for the selected model only (drives the threshold explorer)."""
+    from sklearn.metrics import roc_curve
+    out = {"generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+           "test": {"y": [int(v) for v in y_te], "models": {}}}
+    for name, est in fitted.items():
+        if name.startswith("Baseline"):
+            continue
+        p = est.predict_proba(X_te)[:, 1]
+        fpr, tpr, _ = roc_curve(y_te, p)
+        idx = np.unique(np.linspace(0, len(fpr) - 1, min(max_points, len(fpr))).round().astype(int))
+        entry = {"fpr": [round(float(v), 3) for v in fpr[idx]], "tpr": [round(float(v), 3) for v in tpr[idx]],
+                 "auc": round(float(roc_auc_score(y_te, p)), 4)}
+        if name == best_name:
+            entry["prob"] = [round(float(v), 4) for v in p]
+        out["test"]["models"][name] = entry
+    return out
+
+
 def run(save: bool = True, verbose: bool = True) -> dict:
     warnings.filterwarnings("ignore")
     df = load_data()
@@ -110,14 +134,14 @@ def run(save: bool = True, verbose: bool = True) -> dict:
 
     perm = permutation_importance(best, X_te, y_te, scoring="f1", n_repeats=20,
                                   random_state=RANDOM_STATE, n_jobs=-1)
-    perm_imp = dict(sorted(zip(FEATURES, perm.importances_mean.round(4).tolist()),
+    perm_imp = dict(sorted(zip(FEATURES, perm.importances_mean.round(4).tolist(), strict=True),
                            key=lambda kv: -kv[1]))
     rf = fitted["Random Forest"].named_steps["model"]
-    rf_imp = dict(sorted(zip(FEATURES, rf.feature_importances_.round(4).tolist()),
+    rf_imp = dict(sorted(zip(FEATURES, rf.feature_importances_.round(4).tolist(), strict=True),
                          key=lambda kv: -kv[1]))
 
     report = {
-        "trained_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "trained_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "n_rows": int(len(df)), "n_train": int(len(X_tr)), "n_test": int(len(X_te)),
         "class_balance": {str(k): int(v) for k, v in df[TARGET].value_counts().items()},
         "models": results,
@@ -142,6 +166,7 @@ def run(save: bool = True, verbose: bool = True) -> dict:
                      "train_ranges": {f: (float(X_tr[f].quantile(0.01)), float(X_tr[f].quantile(0.99)))
                                       for f in FEATURES}}, MODEL_DIR / "best_model.joblib")
         (MODEL_DIR / "metrics.json").write_text(json.dumps(report, indent=2))
+        (MODEL_DIR / "curves.json").write_text(json.dumps(_curves(fitted, X_te, y_te, best_name), separators=(",", ":")))
     if verbose:
         print(f"\nBest (by CV F1): {best_name}  threshold={thr:.3f}  test@thr={tuned}")
         print(f"Safety-first threshold={thr_safe:.3f}  test={safe}")

@@ -1,0 +1,9 @@
+{
+  "best_model": "SVM (RBF)",
+  "best_test_roc_auc": 0.6448,
+  "best_cv_f1": 0.5699,
+  "safe_threshold": 0.5989,
+  "safe_precision": 0.7051,
+  "tolerance": 0.01,
+  "data_sha256": "904004bde729bfe3d2e195f46343bceead09e32a0eb95bb8184e7e20e029b2bf"
+}

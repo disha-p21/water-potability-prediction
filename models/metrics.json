@@ -1,5 +1,5 @@
 {
-  "trained_at": "2026-12-07T16:57:46+00:00",
+  "trained_at": "2026-12-08T06:46:28+00:00",
   "n_rows": 3276,
   "n_train": 2620,
   "n_test": 656,
@@ -101,22 +101,22 @@
       ]
     },
     "SVM (RBF)": {
-      "cv_f1": 0.5744,
+      "cv_f1": 0.5699,
       "best_params": {
-        "C": 3.0,
-        "gamma": "scale"
+        "C": 3.2129,
+        "gamma": 0.08737
       },
       "test": {
-        "accuracy": 0.6448,
-        "precision": 0.5723,
+        "accuracy": 0.657,
+        "precision": 0.6026,
         "recall": 0.3555,
-        "f1": 0.4386,
-        "roc_auc": 0.644
+        "f1": 0.4472,
+        "roc_auc": 0.6448
       },
       "confusion_matrix": [
         [
-          332,
-          68
+          340,
+          60
         ],
         [
           165,
@@ -151,42 +151,42 @@
     }
   },
   "best_model": "SVM (RBF)",
-  "threshold": 0.323,
+  "threshold": 0.3355,
   "best_model_test_at_threshold": {
-    "accuracy": 0.5427,
-    "precision": 0.4439,
-    "recall": 0.6797,
-    "f1": 0.537,
-    "roc_auc": 0.644
+    "accuracy": 0.561,
+    "precision": 0.4568,
+    "recall": 0.6602,
+    "f1": 0.5399,
+    "roc_auc": 0.6448
   },
-  "safe_threshold": 0.5954,
+  "safe_threshold": 0.5989,
   "best_model_test_at_safe_threshold": {
-    "accuracy": 0.6494,
-    "precision": 0.6585,
-    "recall": 0.2109,
-    "f1": 0.3195,
-    "roc_auc": 0.644,
+    "accuracy": 0.6585,
+    "precision": 0.7051,
+    "recall": 0.2148,
+    "f1": 0.3293,
+    "roc_auc": 0.6448,
     "confusion_matrix": [
       [
-        372,
-        28
+        377,
+        23
       ],
       [
-        202,
-        54
+        201,
+        55
       ]
     ]
   },
   "permutation_importance_best": {
-    "Sulfate": 0.0694,
-    "ph": 0.0585,
-    "Solids": 0.0446,
-    "Chloramines": 0.0297,
-    "Hardness": 0.0231,
-    "Conductivity": 0.0086,
-    "Organic_carbon": -0.0006,
-    "Turbidity": -0.006,
-    "Trihalomethanes": -0.0128
+    "Sulfate": 0.0716,
+    "ph": 0.0611,
+    "Solids": 0.0476,
+    "Chloramines": 0.0272,
+    "Hardness": 0.0221,
+    "Conductivity": 0.013,
+    "Organic_carbon": -0.0034,
+    "Turbidity": -0.0097,
+    "Trihalomethanes": -0.0099
   },
   "rf_impurity_importance": {
     "ph": 0.1535,

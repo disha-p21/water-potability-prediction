@@ -1,0 +1,10 @@
+timestamp,variant,hypothesis,cv,n_train,auc_mean,auc_sd,delta_vs_base,delta_se,brier,max_f1,prec_at_r20,fit_s,latency_ms,constraints_ok,decision
+2026-12-08T06:18:39+00:00,V0 baseline SVM,"current production model (median impute, C=1, gamma=scale)",RSKF5x3 seed7,2620,0.6998,0.0243,+0.0000,0.0000,0.2094,0.6152,0.7391,0.93,1.41,True,baseline
+2026-12-08T06:18:52+00:00,V1 SVM + KNN impute,neighbour-based imputation recovers signal lost to medians,RSKF5x3 seed7,2620,0.6986,0.0212,-0.0012,0.0017,0.2095,0.6123,0.7411,1.11,1.28,True,reject: within noise
+2026-12-08T06:19:03+00:00,V2 SVM + iterative impute,model-based imputation recovers signal lost to medians,RSKF5x3 seed7,2620,0.7010,0.0232,+0.0013,0.0006,0.2089,0.6142,0.7440,0.93,1.46,True,reject: within noise
+2026-12-08T06:19:15+00:00,V3 SVM + missing flags,missingness itself is informative,RSKF5x3 seed7,2620,0.6838,0.0230,-0.0159,0.0047,0.2128,0.6034,0.7242,1.12,1.53,True,reject: worse
+2026-12-08T06:20:06+00:00,V4 SVM tuned C/gamma,a finer kernel search beats the coarse grid,RSKF5x3 seed7,2620,0.7040,0.0224,+0.0042,0.0015,0.2081,0.6174,0.7545,0.93,1.64,True,candidate: significant AUC gain
+2026-12-08T06:21:01+00:00,V5 HistGB tuned,regularised boosting captures interactions better than the kernel,RSKF5x3 seed7,2620,0.6702,0.0248,-0.0296,0.0055,0.2247,0.5965,0.7244,0.88,2.09,True,reject: worse
+2026-12-08T06:23:59+00:00,V6 RF tuned,"more, decorrelated trees reduce variance",RSKF5x3 seed7,2620,0.6928,0.0210,-0.0069,0.0036,0.2119,0.6067,0.7575,3.51,114.04,False,reject: hard constraint (latency or potable precision)
+2026-12-08T06:24:54+00:00,V7 soft vote SVM+RF+HGB,averaging diverse models reduces error,RSKF5x3 seed7,2620,0.6964,0.0235,-0.0033,0.0028,0.2121,0.6068,0.7758,4.07,85.65,False,reject: hard constraint (latency or potable precision)
+2026-12-08T06:25:36+00:00,V8 SVM isotonic-calibrated,calibration improves probability quality (Brier) at equal AUC,RSKF5x3 seed7,2620,0.6970,0.0246,-0.0028,0.0007,0.2100,0.6123,0.7395,3.35,12.48,True,reject: worse
