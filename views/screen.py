@@ -43,11 +43,11 @@ PRESETS = {
 }
 
 STATUS_BADGES = {
-    "ok": "✅ Safe (within acceptable)",
-    "above acceptable": "⚠️ Caution (above acceptable)",
-    "fail": "🚨 Unsafe (exceeds limit)",
-    "info": "ℹ️ Info only",
-    "missing": "⬜ Not measured",
+    "ok": "OK — Within acceptable",
+    "above acceptable": "CAUTION — Above acceptable",
+    "fail": "FAIL — Exceeds limit",
+    "info": "INFO — Reference only",
+    "missing": "UNMEASURED",
 }
 
 
@@ -58,7 +58,7 @@ def _load(name: str) -> None:
 
 
 def _human_explain(result: dict) -> str:
-    """Turn raw rule checks and ML probability into plain-English guidance."""
+    """Turn raw rule checks and ML probability into warm, plain-English guidance."""
     checks = result["guideline_checks"]
     failed = [c for c in checks if c["status"] == "fail"]
     caution = [c for c in checks if c["status"] == "above acceptable"]
@@ -73,22 +73,22 @@ def _human_explain(result: dict) -> str:
             name = html.escape(LABELS[c["feature"]])
             val = c["value"]
             if c["feature"] == "ph":
-                details.append(f"<b>{name}</b> is <b>{val:.2f}</b> (safe band is <b>6.5–8.5</b>)")
+                details.append(f"<b>{name}</b> measured <b>{val:.2f}</b> (safe range is <b>6.5–8.5</b>)")
             else:
                 ratio = val / c["permissible"]
                 details.append(
-                    f"<b>{name}</b> is <b>{val:,.2f}</b> ({ratio:.1f}× the {c['permissible']:g} limit)"
+                    f"<b>{name}</b> measured <b>{val:,.2f}</b> ({ratio:.1f}× the {c['permissible']:g} limit)"
                 )
-        parts.append("<b>Why it failed:</b> " + "; ".join(details) + ".")
+        parts.append("<b>Do not drink untreated:</b> " + "; ".join(details) + ".")
     elif result["verdict"] == "likely_potable":
         parts.append(
-            f"<b>Why it passed:</b> All 7 regulated parameters are within acceptable limits, and the ML model "
-            f"gave a <b>{p_pct}</b> potability score (above the <b>{thr_pct}</b> safety gate)."
+            f"<b>Why it passed:</b> Every regulated parameter is safely within acceptable limits, and the model "
+            f"scored <b>{p_pct}</b> potability (clearing the <b>{thr_pct}</b> safety gate). Confirm with a certified lab."
         )
     else:
         parts.append(
-            f"<b>Why it is on hold:</b> No hard limit was broken, but certainty is not high enough for a safe "
-            f"<b>YES</b> (ML score: <b>{p_pct}</b> vs <b>{thr_pct}</b> safety gate)."
+            f"<b>Why it is on hold:</b> No legal limit was exceeded, but certainty is not high enough for a safe "
+            f"<b>YES</b> (model score <b>{p_pct}</b> vs <b>{thr_pct}</b> safety gate). Treat as unverified until lab-tested."
         )
 
     if caution:
@@ -101,13 +101,13 @@ def _human_explain(result: dict) -> str:
 
 
 def _style_status(val: str) -> str:
-    if val.startswith("🚨"):
+    if val.startswith("FAIL"):
         return "background-color: #FFE4E6; color: #BE123C; font-weight: 700;"
-    if val.startswith("⚠️"):
+    if val.startswith("CAUTION"):
         return "background-color: #FEF3C7; color: #B45309; font-weight: 700;"
-    if val.startswith("✅"):
+    if val.startswith("OK"):
         return "background-color: #D1FAE5; color: #15803D; font-weight: 700;"
-    if val.startswith("ℹ️"):
+    if val.startswith("INFO"):
         return "background-color: #E0F2FE; color: #0369A1;"
     return "background-color: #F1F5F9; color: #475569;"
 

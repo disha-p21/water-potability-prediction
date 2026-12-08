@@ -1,4 +1,4 @@
-"""Shared UI helpers: mobile-first animated CSS, responsive grids, cached loaders, and chart styling."""
+"""Shared UI helpers: mobile-first animated CSS, inline SVG accents, responsive grids, and chart styling."""
 from __future__ import annotations
 
 import html
@@ -24,6 +24,15 @@ VERDICT_STYLE = {
     "uncertain": ("linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%)", "#B45309", "?", "HOLD — LAB TEST NEEDED"),
 }
 
+DROPLET_SVG = (
+    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+    '<path d="M12 2.5C12 2.5 5.5 10.2 5.5 14.8A6.5 6.5 0 1 0 18.5 14.8C18.5 10.2 12 2.5 12 2.5Z" '
+    'fill="url(#dropGrad)" stroke="#7DD3FC" stroke-width="1.2"/>'
+    '<defs><linearGradient id="dropGrad" x1="6" y1="3" x2="18" y2="21" gradientUnits="userSpaceOnUse">'
+    '<stop stop-color="#67E8F9"/><stop offset="1" stop-color="#0284C7"/>'
+    "</linearGradient></defs></svg>"
+)
+
 CSS = f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&display=swap');
@@ -42,11 +51,15 @@ h1, h2, h3 {{
   max-width: 1240px;
 }}
 
-/* Touch-friendly controls & scrollable tab strip */
 .stButton button, .stDownloadButton button {{
   min-height: 44px;
   border-radius: 10px;
   font-weight: 600;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}}
+.stButton button:hover, .stDownloadButton button:hover {{
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(28, 111, 168, 0.14);
 }}
 [data-baseweb="tab-list"] {{
   overflow-x: auto;
@@ -57,17 +70,30 @@ h1, h2, h3 {{
 [data-baseweb="tab"] {{ white-space: nowrap; }}
 
 @keyframes fadeSlideUp {{
-  from {{ opacity: 0; transform: translateY(10px); }}
+  from {{ opacity: 0; transform: translateY(12px); }}
   to {{ opacity: 1; transform: translateY(0); }}
+}}
+@keyframes flowShift {{
+  0% {{ background-position: 0% 50%; }}
+  50% {{ background-position: 100% 50%; }}
+  100% {{ background-position: 0% 50%; }}
 }}
 @keyframes pulseHalo {{
   0% {{ box-shadow: 0 0 0 0 rgba(28, 111, 168, 0.35); }}
-  70% {{ box-shadow: 0 0 0 14px rgba(28, 111, 168, 0); }}
+  70% {{ box-shadow: 0 0 0 15px rgba(28, 111, 168, 0); }}
   100% {{ box-shadow: 0 0 0 0 rgba(28, 111, 168, 0); }}
+}}
+@keyframes livePulse {{
+  0%, 100% {{ opacity: 1; transform: scale(1); }}
+  50% {{ opacity: 0.45; transform: scale(0.85); }}
 }}
 @keyframes floatDrop {{
   0%, 100% {{ transform: translateY(0px); }}
   50% {{ transform: translateY(-4px); }}
+}}
+@keyframes waveSlide {{
+  from {{ transform: translateX(0); }}
+  to {{ transform: translateX(-160px); }}
 }}
 
 .kicker {{
@@ -77,15 +103,88 @@ h1, h2, h3 {{
   text-transform: uppercase;
   color: {BLUE};
   margin-bottom: 0.2rem;
+  animation: fadeSlideUp 0.35s ease-out;
 }}
 .lede {{
   font-size: 1.06rem;
   color: {MUTED};
   line-height: 1.55;
   max-width: 60rem;
+  animation: fadeSlideUp 0.42s ease-out;
 }}
 
-/* Responsive CSS Grids (auto-adapt across desktop, tablet & mobile) */
+/* Animated ocean showcase ribbon */
+.motion-ribbon {{
+  background: linear-gradient(125deg, #06213E 0%, #0D3D6B 48%, #0E5E8A 100%);
+  background-size: 200% 200%;
+  animation: flowShift 12s ease infinite, fadeSlideUp 0.45s ease-out;
+  border-radius: 16px;
+  padding: 15px 20px;
+  margin: 0.5rem 0 1rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border: 1px solid rgba(95, 183, 221, 0.35);
+  box-shadow: 0 10px 26px rgba(6, 33, 62, 0.12);
+}}
+.motion-ribbon .left {{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #F8FAFC;
+  font-size: 0.94rem;
+  line-height: 1.4;
+}}
+.motion-ribbon .drop-wrap {{
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: floatDrop 3.2s ease-in-out infinite;
+}}
+.motion-ribbon .status-pill {{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(110, 231, 183, 0.4);
+  color: #D1FAE5;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}}
+.live-dot {{
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34D399;
+  display: inline-block;
+  animation: livePulse 1.8s ease-in-out infinite;
+}}
+
+.wave-sep {{
+  width: 100%;
+  height: 18px;
+  overflow: hidden;
+  margin: 0.8rem 0 0.6rem 0;
+  opacity: 0.85;
+}}
+.wave-sep svg {{
+  width: 140%;
+  height: 18px;
+  animation: waveSlide 7s linear infinite;
+}}
+
+/* Responsive CSS Grids with staggered entrance animations */
 .grid-kpis {{
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
@@ -111,12 +210,20 @@ h1, h2, h3 {{
   margin: 0.4rem 0 0.8rem 0;
 }}
 
+.kpi, .card, .rule-card, .step {{ animation: fadeSlideUp 0.5s ease-out both; }}
+.grid-kpis > :nth-child(2), .grid-cards > :nth-child(2), .grid-rules > :nth-child(2),
+.grid-steps > :nth-child(2) {{ animation-delay: 0.05s; }}
+.grid-kpis > :nth-child(3), .grid-cards > :nth-child(3), .grid-rules > :nth-child(3),
+.grid-steps > :nth-child(3) {{ animation-delay: 0.10s; }}
+.grid-kpis > :nth-child(4), .grid-cards > :nth-child(4),
+.grid-steps > :nth-child(4) {{ animation-delay: 0.15s; }}
+.grid-kpis > :nth-child(5), .grid-steps > :nth-child(5) {{ animation-delay: 0.20s; }}
+
 .kpi {{
   background: linear-gradient(180deg, #F6FBFE 0%, #EAF4FA 100%);
   border: 1px solid {LINE};
   border-radius: 16px;
   padding: 15px 17px;
-  animation: fadeSlideUp 0.45s ease-out;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }}
 .kpi:hover {{
@@ -133,7 +240,6 @@ h1, h2, h3 {{
   border-radius: 16px;
   padding: 17px 19px;
   box-shadow: 0 4px 14px rgba(20, 35, 58, 0.04);
-  animation: fadeSlideUp 0.5s ease-out;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }}
 .card:hover {{
@@ -147,10 +253,12 @@ h1, h2, h3 {{
 .rule-card {{
   border-radius: 16px;
   padding: 16px 18px;
-  animation: fadeSlideUp 0.45s ease-out;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }}
-.rule-card:hover {{ transform: translateY(-2px); }}
+.rule-card:hover {{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(20, 35, 58, 0.06);
+}}
 .rule-card .tag {{
   display: inline-block;
   font-size: 0.72rem;
@@ -237,7 +345,6 @@ h1, h2, h3 {{
   border: 1px solid {LINE};
   border-radius: 14px;
   padding: 14px;
-  animation: fadeSlideUp 0.5s ease-out;
 }}
 .step .n {{
   flex: none;
@@ -256,20 +363,28 @@ h1, h2, h3 {{
 
 .sidebar-badge {{
   background: linear-gradient(135deg, #072442 0%, #0E4A7B 100%);
+  background-size: 180% 180%;
+  animation: flowShift 10s ease infinite;
   color: #F8FAFC;
   border-radius: 14px;
   padding: 14px 16px;
   margin-bottom: 0.75rem;
   border: 1px solid rgba(95, 183, 221, 0.35);
 }}
+.sidebar-badge .brand-row {{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.02rem;
+  font-weight: 800;
+}}
 .sidebar-badge .drop {{
-  display: inline-block;
+  display: inline-flex;
   animation: floatDrop 3s ease-in-out infinite;
 }}
 [data-testid="stSidebar"] {{ background: #F2F8FB; border-right: 1px solid {LINE}; }}
 .footer {{ color: {MUTED}; font-size: 0.8rem; margin-top: 2.2rem; border-top: 1px solid {LINE}; padding-top: 10px; }}
 
-/* Mobile optimizations (phones & small tablets) */
 @media (max-width: 768px) {{
   .block-container {{
     padding-top: 2.2rem;
@@ -326,6 +441,32 @@ def header(kicker: str, title: str, lede: str | None = None) -> None:
         st.markdown(f'<p class="lede">{lede}</p>', unsafe_allow_html=True)
 
 
+def motion_ribbon(headline: str, sub: str, badge: str) -> None:
+    """Animated gradient strip with floating droplet SVG and live status indicator."""
+    st.markdown(
+        f'<div class="motion-ribbon">'
+        f'<div class="left">'
+        f'<div class="drop-wrap">{DROPLET_SVG}</div>'
+        f"<div><b>{html.escape(headline)}</b><br/>"
+        f'<span style="color:#CBD5E1;font-size:0.86rem;">{html.escape(sub)}</span></div>'
+        f"</div>"
+        f'<div class="status-pill"><span class="live-dot"></span>{html.escape(badge)}</div>'
+        f"</div>",
+        unsafe_allow_html=True,
+    )
+
+
+def wave_divider() -> None:
+    """Subtle animated SVG wave rule separating major sections."""
+    st.markdown(
+        '<div class="wave-sep"><svg viewBox="0 0 640 18" preserveAspectRatio="none">'
+        '<path d="M0 9 Q40 2 80 9 T160 9 T240 9 T320 9 T400 9 T480 9 T560 9 T640 9" '
+        'fill="none" stroke="#5FB7DD" stroke-width="2" stroke-opacity="0.55"/>'
+        "</svg></div>",
+        unsafe_allow_html=True,
+    )
+
+
 def kpis(items: list[tuple[str, str]]) -> None:
     tiles = "".join(
         f'<div class="kpi"><div class="v">{html.escape(value)}</div>'
@@ -336,7 +477,7 @@ def kpis(items: list[tuple[str, str]]) -> None:
 
 
 def cards(items: list[tuple[str, str]], cols: int | None = None) -> None:
-    del cols  # responsive auto-fit grid adapts across desktop, tablet, and mobile
+    del cols
     boxes = "".join(f'<div class="card"><h4>{title}</h4><p>{body}</p></div>' for title, body in items)
     st.markdown(f'<div class="grid-cards">{boxes}</div>', unsafe_allow_html=True)
 
@@ -348,7 +489,7 @@ def decision_guide() -> None:
             "NO — Not Potable",
             "Rule override",
             "Any reading breaks BIS IS 10500 or US EPA limits.",
-            "Even if the AI score is high, unsafe mineral/chemical levels trigger an immediate stop.",
+            "Even if the AI score looks high, unsafe mineral or chemical levels trigger an immediate stop.",
             "#FFF1F2",
             "#BE123C",
             "#FECDD3",
@@ -357,7 +498,7 @@ def decision_guide() -> None:
             "YES — Likely Potable",
             "Both checks agree",
             "All 7 regulated limits pass AND AI score ≥ 0.60.",
-            "High-precision safety gate (70.5% precision). Still confirm with a certified lab test.",
+            "High-precision safety gate (70.5% precision). Always confirm drinking water with a certified lab.",
             "#ECFDF5",
             "#15803D",
             "#A7F3D0",
@@ -366,7 +507,7 @@ def decision_guide() -> None:
             "HOLD — Uncertain",
             "Lab check needed",
             "Borderline reading, missing test, or AI score < 0.60.",
-            "We never guess 'safe' when data is incomplete or confidence is below the safety bar.",
+            "We never guess 'safe' when measurements are incomplete or confidence sits below the safety bar.",
             "#FFFBEB",
             "#B45309",
             "#FDE68A",

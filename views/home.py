@@ -12,6 +12,11 @@ ui.header(
     "Enter nine simple water readings and get an immediate, human-readable <b>YES</b>, <b>NO</b>, or <b>HOLD</b> "
     "decision — combining a leak-free ML model with hard <b>BIS IS 10500:2012</b> &amp; <b>US EPA</b> safety limits.",
 )
+ui.motion_ribbon(
+    "Two-Stage Safety Screening Engine",
+    "Hard drinking-water rules always override AI predictions so unsafe water is never called safe.",
+    f"{m['best_model']} · Safety Gate {m['safe_threshold']:.2f}",
+)
 
 c1, c2, _ = st.columns([1, 1, 3])
 c1.page_link("views/screen.py", label="Screen a sample now", icon=":material/water_drop:")
@@ -26,11 +31,11 @@ ui.kpis([
     (f"{safe['precision']:.0%}", "precision on “potable” at safety gate"),
 ])
 
-st.write("")
+ui.wave_divider()
 st.subheader("Before you screen: How your YES or NO is decided")
 ui.decision_guide()
 
-st.write("")
+ui.wave_divider()
 st.subheader("Step-by-step workflow")
 ui.steps([
     ("Enter readings", "Nine lab/kit values: pH, hardness, TDS, chloramines, sulfate, conductivity, carbon, THMs, turbidity."),
@@ -40,21 +45,21 @@ ui.steps([
     ("Clear verdict", "Safer answer always wins: any limit fail = NO; all pass + score ≥ 0.60 = YES; else HOLD."),
 ])
 
-st.write("")
+ui.wave_divider()
 st.subheader("Explore the platform")
 ui.cards([
-    ("Screen a sample", "Interactive sliders/inputs, animated verdict card, probability gauge, and plain-English breakdown."),
-    ("Batch screening", "Upload up to 5,000 rows, get row-by-row verdicts and charts, and export CSV results."),
-    ("Data explorer", "Interactive distributions, correlations, missingness, and why labels clash with real limits."),
-    ("Model performance", "Compare all 6 models, inspect ROC curves, and move the threshold slider live."),
-], cols=4)
+    ("Screen a sample", "Clean parameter inputs, animated verdict card, probability gauge, and plain-English breakdown."),
+    ("Batch screening", "Upload up to 5,000 rows, inspect verdict distribution charts, and export CSV results."),
+    ("Data explorer", "Interactive distributions, correlations, missingness, and why dataset labels clash with limits."),
+    ("Model performance", "Compare all 6 models, inspect ROC curves, and slide the decision threshold live."),
+])
 st.write("")
 ui.cards([
-    ("Benchmark lab", "All 9 controlled experiments, why V4 won, and why slower/noiser variants were rejected."),
+    ("Benchmark lab", "All 9 controlled experiments, why V4 won, and why slower or noisier variants were rejected."),
     ("Water standards", "Plain-language explanation of what each parameter means for health and taste."),
     ("About & method", "Leak-free pipeline architecture, guiding questions, and field deployment roadmap."),
     ("Honest by design", "~65% accuracy is the true data ceiling. We show it openly instead of hiding behind leakage."),
-], cols=4)
+])
 
 st.write("")
 ui.disclaimer()

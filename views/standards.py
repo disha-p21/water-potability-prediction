@@ -53,10 +53,10 @@ ui.header(
 
 st.subheader("How the rule check scores each parameter")
 ui.cards([
-    ("✅ Within acceptable", "Status <b>ok</b>. Counts cleanly toward a safe pass."),
-    ("⚠️ Above acceptable", "Status <b>above acceptable</b>. Below permissible ceiling, so overall verdict becomes <b>HOLD</b>."),
-    ("🚨 Exceeds permissible", "Status <b>fail</b>. Triggers an immediate <b>NO — Not potable</b>, overriding AI."),
-    ("⬜ Missing / info only", "Missing values force <b>HOLD</b>; conductivity &amp; TOC are shown for reference only."),
+    ("Within acceptable", "Status <b>OK</b>. Counts cleanly toward a safe pass."),
+    ("Above acceptable", "Status <b>CAUTION</b>. Below permissible ceiling, so overall verdict becomes <b>HOLD</b>."),
+    ("Exceeds permissible", "Status <b>FAIL</b>. Triggers an immediate <b>NO — Not potable</b>, overriding AI."),
+    ("Missing or info only", "Missing values force <b>HOLD</b>; conductivity &amp; TOC are shown for reference only."),
 ], cols=4)
 st.write("")
 

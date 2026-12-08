@@ -11,7 +11,7 @@ import streamlit as st  # noqa: E402
 
 from views import ui  # noqa: E402
 
-st.set_page_config(page_title="Water Potability Screener", page_icon="💧", layout="wide",
+st.set_page_config(page_title="Water Potability Screener", page_icon=":material/water_drop:", layout="wide",
                    initial_sidebar_state="auto")
 ui.inject_css()
 
@@ -36,10 +36,10 @@ with st.sidebar:
     m_meta = ui.metrics()
     st.markdown(
         f'<div class="sidebar-badge">'
-        f'<div style="font-size:1.05rem;font-weight:800;"><span class="drop">💧</span> Water Potability Screener</div>'
+        f'<div class="brand-row"><span class="drop">{ui.DROPLET_SVG}</span><span>Water Potability Screener</span></div>'
         f'<div style="font-size:0.8rem;color:#BAE6FD;margin-top:4px;">ML + BIS IS 10500 · Disha Pandey</div>'
         f'<div style="font-size:0.78rem;color:#E0F2FE;margin-top:8px;">'
-        f'Model: <b>{m_meta["best_model"]}</b><br/>'
+        f'<span class="live-dot" style="margin-right:6px;"></span>Active: <b>{m_meta["best_model"]}</b><br/>'
         f'Safety gate: <b>{m_meta["safe_threshold"]:.2f}</b> (70.5% precision)'
         f"</div></div>",
         unsafe_allow_html=True,
