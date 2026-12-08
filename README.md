@@ -6,6 +6,7 @@
 <br/><br/>
 
 <!-- Tech Stack & Verification Badges -->
+<a href="https://disha-water-potability.streamlit.app/"><img src="https://img.shields.io/badge/🚀_Live_App-Launch_Screener-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live Streamlit App"/></a>
 <a href="https://github.com/disha-p21/water-potability-prediction/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/disha-p21/water-potability-prediction/tests.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI%20%2B%20Ruff&color=10B981" alt="CI Tests"/></a>
 <img src="https://img.shields.io/badge/Python-3.13-0EA5E9?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.13"/>
 <img src="https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn 1.9.1"/>
@@ -22,6 +23,11 @@
 
 <br/>
 
+> **🌐 Live Deployment:** [**disha-water-potability.streamlit.app**](https://disha-water-potability.streamlit.app/) — *Try single-sample screening, batch CSV upload, interactive threshold tuning & the Benchmark Lab directly in your browser.*
+
+<br/>
+
+[Live Demo](https://disha-water-potability.streamlit.app/) •
 [Overview](#-overview) •
 [Headline KPIs](#-headline-kpis) •
 [Benchmarks](#-model-benchmarks) •
@@ -110,7 +116,9 @@ Each variant in `wq.benchmark` tests one controlled hypothesis against `V0` (`SV
 
 ## 🖥️ 8-Page Streamlit App
 
-Launch the multi-page interactive web application locally:
+🌐 **Try it live now:** [**https://disha-water-potability.streamlit.app/**](https://disha-water-potability.streamlit.app/)
+
+Or launch the multi-page interactive web application locally:
 
 ```bash
 streamlit run app.py

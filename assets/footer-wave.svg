@@ -19,10 +19,13 @@
     <path d="M-200,72 Q-50,42 100,72 T400,72 T700,72 T1000,72 T1300,72 T1600,72 L1600,140 L-200,140 Z" fill="url(#fWave)">
       <animateTransform attributeName="transform" type="translate" from="0 0" to="-300 0" dur="10s" repeatCount="indefinite"/>
     </path>
-    <text x="600" y="54" text-anchor="middle" fill="#E2E8F0" font-size="16" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="600" y="48" text-anchor="middle" fill="#E2E8F0" font-size="16" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
       Built with scientific rigor &amp; zero leakage · Disha Pandey · MIT License © 2026
     </text>
-    <text x="600" y="82" text-anchor="middle" fill="#7DD3FC" font-size="12.5" font-family="'JetBrains Mono', Consolas, monospace">
+    <text x="600" y="76" text-anchor="middle" fill="#6EE7B7" font-size="13" font-weight="600" font-family="'JetBrains Mono', Consolas, monospace">
+      Live App: https://disha-water-potability.streamlit.app/
+    </text>
+    <text x="600" y="102" text-anchor="middle" fill="#7DD3FC" font-size="12" font-family="'JetBrains Mono', Consolas, monospace">
       Screening aid only — verify drinking water in an accredited lab against BIS IS 10500:2012
     </text>
   </g>

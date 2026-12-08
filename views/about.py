@@ -50,6 +50,10 @@ st.write("")
 st.subheader("Built with")
 st.markdown("Python 3.13 · pandas · scikit-learn 1.9 · Plotly · Streamlit · joblib · pytest · Docker · "
             "stlite (in-browser deployment) · Hugging Face Spaces")
+st.markdown(
+    "**Live App:** [disha-water-potability.streamlit.app](https://disha-water-potability.streamlit.app/) · "
+    "**Source:** [github.com/disha-p21/water-potability-prediction](https://github.com/disha-p21/water-potability-prediction)"
+)
 repo = os.environ.get("REPO_URL")
 if repo:
     st.markdown(f"**Source code:** [{repo}]({repo})")
