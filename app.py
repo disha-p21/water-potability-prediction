@@ -12,7 +12,7 @@ import streamlit as st  # noqa: E402
 from views import ui  # noqa: E402
 
 st.set_page_config(page_title="Water Potability Screener", page_icon="💧", layout="wide",
-                   initial_sidebar_state="expanded")
+                   initial_sidebar_state="auto")
 ui.inject_css()
 
 pages = {

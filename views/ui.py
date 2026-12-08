@@ -1,4 +1,4 @@
-"""Shared UI helpers: animated theme CSS, cached artefact loaders, cards, and chart styling."""
+"""Shared UI helpers: mobile-first animated CSS, responsive grids, cached loaders, and chart styling."""
 from __future__ import annotations
 
 import html
@@ -37,18 +37,28 @@ h1, h2, h3 {{
   color: {INK};
 }}
 .block-container {{
-  padding-top: 3.1rem;
+  padding-top: 2.8rem;
+  padding-bottom: 2.5rem;
   max-width: 1240px;
 }}
 
-@keyframes fadeSlideUp {{
-  from {{ opacity: 0; transform: translateY(12px); }}
-  to {{ opacity: 1; transform: translateY(0); }}
+/* Touch-friendly controls & scrollable tab strip */
+.stButton button, .stDownloadButton button {{
+  min-height: 44px;
+  border-radius: 10px;
+  font-weight: 600;
 }}
-@keyframes flowShift {{
-  0% {{ background-position: 0% 50%; }}
-  50% {{ background-position: 100% 50%; }}
-  100% {{ background-position: 0% 50%; }}
+[data-baseweb="tab-list"] {{
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 6px;
+}}
+[data-baseweb="tab-list"]::-webkit-scrollbar {{ display: none; }}
+[data-baseweb="tab"] {{ white-space: nowrap; }}
+
+@keyframes fadeSlideUp {{
+  from {{ opacity: 0; transform: translateY(10px); }}
+  to {{ opacity: 1; transform: translateY(0); }}
 }}
 @keyframes pulseHalo {{
   0% {{ box-shadow: 0 0 0 0 rgba(28, 111, 168, 0.35); }}
@@ -60,41 +70,8 @@ h1, h2, h3 {{
   50% {{ transform: translateY(-4px); }}
 }}
 
-.hero-shell {{
-  background: linear-gradient(125deg, #06213E 0%, #0D3B66 48%, #0E5A8A 100%);
-  background-size: 200% 200%;
-  animation: flowShift 12s ease infinite, fadeSlideUp 0.45s ease-out;
-  border-radius: 20px;
-  padding: 26px 30px;
-  margin-bottom: 1.15rem;
-  border: 1px solid rgba(95, 183, 221, 0.35);
-  box-shadow: 0 12px 30px rgba(6, 33, 62, 0.14);
-}}
-.hero-shell .kicker {{
-  color: #7DD3FC;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}}
-.hero-shell .hero-h {{
-  color: #FFFFFF;
-  font-size: 2.1rem;
-  font-weight: 800;
-  line-height: 1.15;
-  margin: 0 0 8px 0;
-}}
-.hero-shell .hero-lede {{
-  color: #DCEAF5;
-  font-size: 1.03rem;
-  line-height: 1.55;
-  margin: 0;
-  max-width: 58rem;
-}}
-
 .kicker {{
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -102,73 +79,96 @@ h1, h2, h3 {{
   margin-bottom: 0.2rem;
 }}
 .lede {{
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   color: {MUTED};
   line-height: 1.55;
   max-width: 60rem;
+}}
+
+/* Responsive CSS Grids (auto-adapt across desktop, tablet & mobile) */
+.grid-kpis {{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 12px;
+  margin: 0.4rem 0 0.8rem 0;
+}}
+.grid-cards {{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  gap: 14px;
+  margin: 0.35rem 0 0.65rem 0;
+}}
+.grid-rules {{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 0.4rem 0 0.8rem 0;
+}}
+.grid-steps {{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 12px;
+  margin: 0.4rem 0 0.8rem 0;
 }}
 
 .kpi {{
   background: linear-gradient(180deg, #F6FBFE 0%, #EAF4FA 100%);
   border: 1px solid {LINE};
   border-radius: 16px;
-  padding: 16px 18px;
-  height: 100%;
-  animation: fadeSlideUp 0.5s ease-out;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  padding: 15px 17px;
+  animation: fadeSlideUp 0.45s ease-out;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }}
 .kpi:hover {{
   transform: translateY(-3px);
   border-color: {SKY};
   box-shadow: 0 8px 20px rgba(28, 111, 168, 0.10);
 }}
-.kpi .v {{ font-size: 1.9rem; font-weight: 800; color: {BLUE}; line-height: 1.05; }}
-.kpi .l {{ font-size: 0.86rem; color: {MUTED}; margin-top: 5px; }}
+.kpi .v {{ font-size: 1.8rem; font-weight: 800; color: {BLUE}; line-height: 1.08; }}
+.kpi .l {{ font-size: 0.85rem; color: {MUTED}; margin-top: 5px; line-height: 1.35; }}
 
 .card {{
   background: #FFFFFF;
   border: 1px solid {LINE};
   border-radius: 16px;
-  padding: 18px 20px;
-  height: 100%;
+  padding: 17px 19px;
   box-shadow: 0 4px 14px rgba(20, 35, 58, 0.04);
-  animation: fadeSlideUp 0.55s ease-out;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  animation: fadeSlideUp 0.5s ease-out;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }}
 .card:hover {{
   transform: translateY(-3px);
   border-color: {MID};
   box-shadow: 0 10px 24px rgba(28, 111, 168, 0.12);
 }}
-.card h4 {{ margin: 0 0 6px 0; font-size: 1.04rem; color: {INK}; }}
-.card p {{ margin: 0; color: {MUTED}; font-size: 0.94rem; line-height: 1.5; }}
+.card h4 {{ margin: 0 0 6px 0; font-size: 1.02rem; color: {INK}; }}
+.card p {{ margin: 0; color: {MUTED}; font-size: 0.93rem; line-height: 1.5; }}
 
 .rule-card {{
   border-radius: 16px;
   padding: 16px 18px;
-  height: 100%;
-  animation: fadeSlideUp 0.5s ease-out;
+  animation: fadeSlideUp 0.45s ease-out;
   transition: transform 0.2s ease;
 }}
 .rule-card:hover {{ transform: translateY(-2px); }}
 .rule-card .tag {{
   display: inline-block;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   padding: 3px 10px;
   border-radius: 999px;
   margin-bottom: 8px;
 }}
-.rule-card h4 {{ margin: 0 0 5px 0; font-size: 1.03rem; }}
-.rule-card p {{ margin: 0; font-size: 0.92rem; line-height: 1.48; }}
+.rule-card h4 {{ margin: 0 0 5px 0; font-size: 1.02rem; }}
+.rule-card p {{ margin: 0; font-size: 0.91rem; line-height: 1.48; }}
 
 .verdict {{
   border-radius: 18px;
-  padding: 22px 26px;
+  padding: 20px 24px;
   display: flex;
-  gap: 20px;
+  gap: 18px;
   align-items: center;
   border: 2px solid transparent;
   box-shadow: 0 10px 28px rgba(20, 35, 58, 0.08);
@@ -176,11 +176,11 @@ h1, h2, h3 {{
 }}
 .verdict .icon {{
   flex: none;
-  width: 62px;
-  height: 62px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
   color: #fff;
-  font-size: 1.9rem;
+  font-size: 1.8rem;
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -189,17 +189,17 @@ h1, h2, h3 {{
 }}
 .verdict .badge {{
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: #fff;
   padding: 3px 10px;
   border-radius: 999px;
   margin-bottom: 6px;
 }}
-.verdict .t {{ font-size: 1.42rem; font-weight: 800; line-height: 1.2; }}
-.verdict .r {{ color: {INK}; margin-top: 5px; font-size: 0.98rem; line-height: 1.45; }}
+.verdict .t {{ font-size: 1.38rem; font-weight: 800; line-height: 1.22; }}
+.verdict .r {{ color: {INK}; margin-top: 5px; font-size: 0.96rem; line-height: 1.45; }}
 
 .human-box {{
   background: #F8FBFD;
@@ -208,9 +208,9 @@ h1, h2, h3 {{
   padding: 13px 16px;
   margin: 0.75rem 0 1rem 0;
   color: {INK};
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   line-height: 1.55;
-  animation: fadeSlideUp 0.5s ease-out;
+  animation: fadeSlideUp 0.45s ease-out;
 }}
 
 .note {{
@@ -219,7 +219,8 @@ h1, h2, h3 {{
   background: #FFF7ED;
   border: 1px solid #FDBA74;
   color: #7C2D12;
-  font-size: 0.93rem;
+  font-size: 0.92rem;
+  line-height: 1.48;
 }}
 .pill {{
   display: inline-block;
@@ -236,8 +237,7 @@ h1, h2, h3 {{
   border: 1px solid {LINE};
   border-radius: 14px;
   padding: 14px;
-  height: 100%;
-  animation: fadeSlideUp 0.55s ease-out;
+  animation: fadeSlideUp 0.5s ease-out;
 }}
 .step .n {{
   flex: none;
@@ -267,7 +267,30 @@ h1, h2, h3 {{
   animation: floatDrop 3s ease-in-out infinite;
 }}
 [data-testid="stSidebar"] {{ background: #F2F8FB; border-right: 1px solid {LINE}; }}
-.footer {{ color: {MUTED}; font-size: 0.8rem; margin-top: 2.5rem; border-top: 1px solid {LINE}; padding-top: 10px; }}
+.footer {{ color: {MUTED}; font-size: 0.8rem; margin-top: 2.2rem; border-top: 1px solid {LINE}; padding-top: 10px; }}
+
+/* Mobile optimizations (phones & small tablets) */
+@media (max-width: 768px) {{
+  .block-container {{
+    padding-top: 2.2rem;
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }}
+  h1 {{ font-size: 1.65rem !important; }}
+  h2 {{ font-size: 1.3rem !important; }}
+  .lede {{ font-size: 0.96rem; }}
+  .grid-kpis {{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }}
+  .grid-cards, .grid-rules, .grid-steps {{ grid-template-columns: 1fr; gap: 10px; }}
+  .kpi .v {{ font-size: 1.45rem; }}
+  .verdict {{
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 18px;
+    gap: 12px;
+  }}
+  .verdict .icon {{ width: 46px; height: 46px; font-size: 1.45rem; }}
+  .verdict .t {{ font-size: 1.15rem; }}
+}}
 </style>
 """
 
@@ -303,30 +326,19 @@ def header(kicker: str, title: str, lede: str | None = None) -> None:
         st.markdown(f'<p class="lede">{lede}</p>', unsafe_allow_html=True)
 
 
-def hero_banner(kicker: str, title: str, lede: str) -> None:
-    """Render an animated gradient hero header while keeping st.title for accessibility/tests."""
-    st.markdown(
-        f'<div class="hero-shell">'
-        f'<div class="kicker">{html.escape(kicker)}</div>'
-        f'<div class="hero-h">{html.escape(title)}</div>'
-        f'<p class="hero-lede">{lede}</p>'
-        f"</div>",
-        unsafe_allow_html=True,
-    )
-
-
 def kpis(items: list[tuple[str, str]]) -> None:
-    for col, (value, label) in zip(st.columns(len(items)), items, strict=True):
-        col.markdown(
-            f'<div class="kpi"><div class="v">{html.escape(value)}</div>'
-            f'<div class="l">{html.escape(label)}</div></div>',
-            unsafe_allow_html=True,
-        )
+    tiles = "".join(
+        f'<div class="kpi"><div class="v">{html.escape(value)}</div>'
+        f'<div class="l">{html.escape(label)}</div></div>'
+        for value, label in items
+    )
+    st.markdown(f'<div class="grid-kpis">{tiles}</div>', unsafe_allow_html=True)
 
 
 def cards(items: list[tuple[str, str]], cols: int | None = None) -> None:
-    for col, (title, body) in zip(st.columns(cols or len(items)), items, strict=False):
-        col.markdown(f'<div class="card"><h4>{title}</h4><p>{body}</p></div>', unsafe_allow_html=True)
+    del cols  # responsive auto-fit grid adapts across desktop, tablet, and mobile
+    boxes = "".join(f'<div class="card"><h4>{title}</h4><p>{body}</p></div>' for title, body in items)
+    st.markdown(f'<div class="grid-cards">{boxes}</div>', unsafe_allow_html=True)
 
 
 def decision_guide() -> None:
@@ -360,24 +372,24 @@ def decision_guide() -> None:
             "#FDE68A",
         ),
     ]
-    for col, (badge, tag, title, desc, bg, fg, border) in zip(st.columns(3), specs, strict=True):
-        col.markdown(
-            f'<div class="rule-card" style="background:{bg};border:1px solid {border};color:{INK};">'
-            f'<span class="tag" style="background:{fg};color:#fff;">{html.escape(badge)} · {html.escape(tag)}</span>'
-            f'<h4 style="color:{fg};">{html.escape(title)}</h4>'
-            f"<p>{html.escape(desc)}</p>"
-            f"</div>",
-            unsafe_allow_html=True,
-        )
+    blocks = "".join(
+        f'<div class="rule-card" style="background:{bg};border:1px solid {border};color:{INK};">'
+        f'<span class="tag" style="background:{fg};color:#fff;">{html.escape(badge)} · {html.escape(tag)}</span>'
+        f'<h4 style="color:{fg};">{html.escape(title)}</h4>'
+        f"<p>{html.escape(desc)}</p>"
+        f"</div>"
+        for badge, tag, title, desc, bg, fg, border in specs
+    )
+    st.markdown(f'<div class="grid-rules">{blocks}</div>', unsafe_allow_html=True)
 
 
 def steps(items: list[tuple[str, str]]) -> None:
-    for col, (i, (title, body)) in zip(st.columns(len(items)), enumerate(items, 1), strict=True):
-        col.markdown(
-            f'<div class="step"><div class="n"><span>{i}</span></div>'
-            f"<div><b>{title}</b><div>{body}</div></div></div>",
-            unsafe_allow_html=True,
-        )
+    blocks = "".join(
+        f'<div class="step"><div class="n"><span>{i}</span></div>'
+        f"<div><b>{title}</b><div>{body}</div></div></div>"
+        for i, (title, body) in enumerate(items, 1)
+    )
+    st.markdown(f'<div class="grid-steps">{blocks}</div>', unsafe_allow_html=True)
 
 
 def verdict_card(verdict: str, label: str, reason: str) -> None:
@@ -416,15 +428,15 @@ def style(fig: go.Figure, height: int = 360, legend: bool = True) -> go.Figure:
     fig.update_layout(
         template="plotly_white",
         height=height,
-        margin=dict(l=10, r=10, t=48 if has_title else 16, b=10),
-        font=dict(family="Fira Sans, sans-serif", color=INK, size=13),
+        margin=dict(l=8, r=8, t=48 if has_title else 14, b=10),
+        font=dict(family="Fira Sans, sans-serif", color=INK, size=12.5),
         showlegend=legend,
         legend=dict(orientation="h", yanchor="top", y=-0.18, x=0),
     )
     if has_title:  # setting title_font without a title prints "undefined" in older Plotly.js (stlite)
-        fig.update_layout(title_font=dict(size=15), title_x=0)
-    fig.update_xaxes(gridcolor="#EEF3F6", zeroline=False)
-    fig.update_yaxes(gridcolor="#EEF3F6", zeroline=False)
+        fig.update_layout(title_font=dict(size=14.5), title_x=0)
+    fig.update_xaxes(gridcolor="#EEF3F6", zeroline=False, automargin=True)
+    fig.update_yaxes(gridcolor="#EEF3F6", zeroline=False, automargin=True)
     return fig
 
 
