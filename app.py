@@ -33,8 +33,16 @@ pages = {
 }
 nav = st.navigation(pages)
 with st.sidebar:
-    st.markdown("### 💧 Water Potability Screener")
-    st.caption("ML + IS 10500 rule screen · VOIS × AICTE major project by Disha Pandey")
-    st.markdown(f"Model: **{ui.metrics()['best_model']}**  \nSafety threshold: **{ui.metrics()['safe_threshold']:.2f}**")
-    st.caption("A screening aid only. Confirm with a certified lab test.")
+    m_meta = ui.metrics()
+    st.markdown(
+        f'<div class="sidebar-badge">'
+        f'<div style="font-size:1.05rem;font-weight:800;"><span class="drop">💧</span> Water Potability Screener</div>'
+        f'<div style="font-size:0.8rem;color:#BAE6FD;margin-top:4px;">ML + BIS IS 10500 · Disha Pandey</div>'
+        f'<div style="font-size:0.78rem;color:#E0F2FE;margin-top:8px;">'
+        f'Model: <b>{m_meta["best_model"]}</b><br/>'
+        f'Safety gate: <b>{m_meta["safe_threshold"]:.2f}</b> (70.5% precision)'
+        f"</div></div>",
+        unsafe_allow_html=True,
+    )
+    st.caption("Screening aid only — always confirm drinking water with a certified lab.")
 nav.run()
